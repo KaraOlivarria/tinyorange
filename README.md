@@ -46,7 +46,13 @@ define what Texture is and how it operates.
 | [docs/txt/format.md](docs/txt/format.md) | The `.tx` source format specification |
 | [txt/](txt/) | txt v0 (Rust): parser, `check`, `fmt`, and `build` (HTML + PDF via Typst) |
 | [examples/algebra-1-demo/](examples/algebra-1-demo/) | Working sample book: one Algebra I chapter in `.tx` |
-| [site/index.html](site/index.html) | Landing page draft (self-contained, brand palette) |
+| [site/index.html](site/index.html) | ΞchoBraid landing page and GitHub Pages source |
+
+The deployment workflow publishes `site/` from `main` after GitHub Pages is
+enabled with **GitHub Actions** as the source in repository settings. Before
+connecting `tinyorange.co`, update the domain's DNS records to GitHub Pages.
+The apex and `www` records currently point to a separate Weebly site; changing
+them will replace that site at those hostnames.
 
 **Community & legal**
 

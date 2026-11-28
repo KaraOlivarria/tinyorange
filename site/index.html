@@ -1,343 +1,495 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Texture — Open textbooks, free for every student</title>
-<style>
-  /* Texture landing page draft — tokens per docs/brand/brand-guide.md.
-     Production self-hosts Source Serif 4 / Source Sans 3 / Source Code Pro
-     (all OFL); this draft uses matching system stacks. */
-  :root {
-    --bg: #FAF8F4;
-    --surface: #FFFFFF;
-    --ink: #1A1E23;
-    --muted: #5B6470;
-    --accent: #1D5DD8;
-    --on-accent: #FFFFFF;
-    --green: #0E7C5B;
-    --kraft: #B4835A;
-    --rule: #E5E0D6;
-    --code-bg: #F1EDE4;
-    --shadow: 0 1px 2px rgba(26,30,35,.06), 0 8px 24px rgba(26,30,35,.07);
-    --serif: "Source Serif 4", "Charter", "Iowan Old Style", Georgia, serif;
-    --sans: "Source Sans 3", "Seravek", "Avenir Next", "Segoe UI", system-ui, sans-serif;
-    --mono: "Source Code Pro", ui-monospace, "Cascadia Code", "JetBrains Mono", Menlo, monospace;
-  }
-  @media (prefers-color-scheme: dark) {
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#121a35">
+  <title>ΞchoBraid — Learning that honors your signal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
     :root {
-      --bg: #15181D; --surface: #1D2127; --ink: #E9E6DF; --muted: #9AA3AF;
-      --accent: #82A9F0; --on-accent: #10131A; --green: #4CBF9A;
-      --kraft: #C9986F; --rule: #2B313A; --code-bg: #171B21;
-      --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
+      --ink: #151d39;
+      --night: #121a35;
+      --night-soft: #18213e;
+      --paper: #f7f7f4;
+      --white: #fff;
+      --muted: #aab1c6;
+      --teal: #90aeb9;
+      --line: rgba(174, 188, 217, .15);
     }
-  }
-  :root[data-theme="light"] {
-    --bg: #FAF8F4; --surface: #FFFFFF; --ink: #1A1E23; --muted: #5B6470;
-    --accent: #1D5DD8; --on-accent: #FFFFFF; --green: #0E7C5B;
-    --kraft: #B4835A; --rule: #E5E0D6; --code-bg: #F1EDE4;
-    --shadow: 0 1px 2px rgba(26,30,35,.06), 0 8px 24px rgba(26,30,35,.07);
-  }
-  :root[data-theme="dark"] {
-    --bg: #15181D; --surface: #1D2127; --ink: #E9E6DF; --muted: #9AA3AF;
-    --accent: #82A9F0; --on-accent: #10131A; --green: #4CBF9A;
-    --kraft: #C9986F; --rule: #2B313A; --code-bg: #171B21;
-    --shadow: 0 1px 2px rgba(0,0,0,.35), 0 8px 24px rgba(0,0,0,.35);
-  }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "Lexend", system-ui, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      letter-spacing: .01em;
+    }
+    button, a { font: inherit; }
+    a { color: inherit; }
+    .hero {
+      min-height: 100svh;
+      color: #dde2ef;
+      background:
+        radial-gradient(circle at 81% 15%, rgba(67, 83, 131, .16), transparent 30rem),
+        linear-gradient(135deg, #111832 0%, #17213f 100%);
+      overflow: hidden;
+    }
+    .wrap { width: min(1180px, calc(100% - 48px)); margin: 0 auto; }
+    header {
+      height: 92px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -.02em;
+      text-decoration: none;
+    }
+    .menu {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .menu span, .menu span::before, .menu span::after {
+      content: "";
+      width: 18px;
+      height: 2px;
+      display: block;
+      background: #dfe4ef;
+    }
+    .menu span { position: relative; }
+    .menu span::before { position: absolute; top: -6px; }
+    .menu span::after { position: absolute; top: 6px; }
+    .menu.open span { background: transparent; }
+    .menu.open span::before { top: 0; transform: rotate(45deg); }
+    .menu.open span::after { top: 0; transform: rotate(-45deg); }
+    .menu span, .menu span::before, .menu span::after { transition: .25s ease; }
+    .hero-grid {
+      min-height: calc(100svh - 92px);
+      display: grid;
+      grid-template-columns: 1fr 520px;
+      align-items: center;
+      gap: 48px;
+      padding: 56px 0 84px;
+    }
+    .hero-copy { max-width: 560px; }
+    h1 {
+      margin: 0 0 24px;
+      max-width: 720px;
+      font-size: clamp(48px, 6vw, 84px);
+      line-height: 1.05;
+      font-weight: 300;
+      letter-spacing: -.055em;
+    }
+    h1 em { color: #b7c1d8; font-style: normal; }
+    .lede {
+      max-width: 520px;
+      margin: 0;
+      color: #aeb6cb;
+      font-size: clamp(16px, 1.5vw, 20px);
+      line-height: 1.7;
+    }
+    .portal-actions {
+      display: grid;
+      gap: 16px;
+      width: 420px;
+      max-width: 100%;
+      justify-self: end;
+    }
+    .portal-actions a {
+      height: 94px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      display: grid;
+      place-items: center;
+      color: #dfe4f1;
+      background: rgba(255, 255, 255, .018);
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+      transition: background .2s ease, border-color .2s ease, transform .2s ease;
+    }
+    .portal-actions a:hover {
+      background: rgba(144, 174, 185, .09);
+      border-color: rgba(174, 188, 217, .38);
+      transform: translateY(-2px);
+    }
+    .principles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 48px;
+      padding: 28px 0 42px;
+      border-top: 1px solid var(--line);
+    }
+    .principle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: #c7cddd;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: .22em;
+    }
+    .principle svg { width: 20px; height: 20px; stroke: #b5bfd3; }
+    .nav-panel {
+      position: fixed;
+      z-index: 20;
+      inset: 92px 24px auto auto;
+      width: 260px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #161e39;
+      box-shadow: 0 20px 50px rgba(5, 9, 24, .35);
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: .2s ease;
+    }
+    .nav-panel.open { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .nav-panel a {
+      display: block;
+      padding: 10px 12px;
+      border-radius: 5px;
+      color: #dce2ef;
+      text-decoration: none;
+    }
+    .nav-panel a:hover { background: rgba(255,255,255,.06); }
 
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--ink);
-    font-family: var(--serif); font-size: 1.0625rem; line-height: 1.6;
-  }
-  /* the weft: interlaced brand threads across the top of the page */
-  .weft {
-    height: 6px;
-    background: repeating-linear-gradient(90deg,
-      var(--accent) 0 28px, var(--green) 28px 44px,
-      var(--kraft) 44px 56px, var(--accent) 56px 84px);
-  }
-  a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
-
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
-
-  header.top {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 1rem; padding: 1.4rem 0 0;
-  }
-  .wordmark {
-    font-family: var(--serif); font-size: 1.6rem; font-weight: 600;
-    letter-spacing: -0.01em; color: var(--ink); text-decoration: none;
-  }
-  .wordmark b { color: var(--accent); font-weight: 700; }
-  nav.top-nav { font-family: var(--sans); font-size: .95rem; display: flex; gap: 1.4rem; }
-  nav.top-nav a { color: var(--muted); text-decoration: none; }
-  nav.top-nav a:hover { color: var(--accent); text-decoration: underline; }
-
-  .hero { padding: 4.5rem 0 3rem; }
-  .eyebrow {
-    font-family: var(--sans); font-size: .8rem; letter-spacing: .14em;
-    text-transform: uppercase; color: var(--green); font-weight: 600;
-  }
-  h1 {
-    font-size: clamp(2.1rem, 5vw, 3.3rem); line-height: 1.12;
-    font-weight: 600; letter-spacing: -0.015em; margin: .6rem 0 1rem;
-    max-width: 21ch; text-wrap: balance;
-  }
-  .lede { font-size: 1.2rem; color: var(--muted); max-width: 46ch; margin: 0 0 1.8rem; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: .8rem; font-family: var(--sans); }
-  .btn {
-    display: inline-block; padding: .65rem 1.15rem; border-radius: 4px;
-    font-weight: 600; font-size: .98rem; text-decoration: none;
-    border: 1px solid transparent;
-  }
-  .btn-primary { background: var(--accent); color: var(--on-accent); }
-  .btn-primary:hover { filter: brightness(1.08); }
-  .btn-quiet { border-color: var(--rule); color: var(--ink); background: var(--surface); }
-  .btn-quiet:hover { border-color: var(--accent); color: var(--accent); }
-
-  /* the thesis: source → book */
-  .compile {
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: stretch;
-    gap: 1rem; margin: 3.2rem 0 0;
-  }
-  .pane {
-    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
-    box-shadow: var(--shadow); overflow: hidden; min-width: 0;
-  }
-  .pane-title {
-    font-family: var(--sans); font-size: .78rem; letter-spacing: .08em;
-    text-transform: uppercase; color: var(--muted);
-    padding: .55rem .9rem; border-bottom: 1px solid var(--rule);
-  }
-  .pane-src pre {
-    margin: 0; padding: 1rem .9rem 1.2rem; overflow-x: auto;
-    background: var(--code-bg); font-family: var(--mono);
-    font-size: .8rem; line-height: 1.55; height: 100%;
-  }
-  .tok-d { color: var(--accent); } .tok-a { color: var(--kraft); }
-  .tok-m { color: var(--green); } .tok-c { color: var(--muted); }
-  .arrow {
-    align-self: center; text-align: center; font-family: var(--mono);
-    font-size: .82rem; color: var(--muted); padding: 0 .2rem; white-space: nowrap;
-  }
-  .arrow .cmd {
-    display: block; color: var(--ink); background: var(--code-bg);
-    border: 1px solid var(--rule); border-radius: 4px; padding: .3rem .55rem;
-    margin-bottom: .35rem;
-  }
-  .pane-book { padding: 1.15rem 1.25rem 1.35rem; }
-  .bookdef {
-    border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1rem; margin: .3rem 0;
-  }
-  .bookdef .label {
-    font-family: var(--sans); font-size: .74rem; font-weight: 700;
-    letter-spacing: .12em; text-transform: uppercase; color: var(--accent);
-  }
-  .bookdef p { margin: .35rem 0 0; font-size: .98rem; }
-  .book-cap { margin: .9rem 0 0; font-size: .85rem; color: var(--muted); font-family: var(--sans); }
-  .compile-cap {
-    font-family: var(--sans); font-size: .9rem; color: var(--muted);
-    text-align: center; margin: 1rem auto 0; max-width: 52ch;
-  }
-
-  section.band { padding: 3.6rem 0; border-top: 1px solid var(--rule); }
-  h2 {
-    font-size: 1.7rem; font-weight: 600; letter-spacing: -0.01em;
-    margin: 0 0 1.6rem; text-wrap: balance;
-  }
-  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
-  .col h3 { font-size: 1.12rem; margin: 0 0 .4rem; }
-  .col p { margin: 0; color: var(--muted); font-size: .98rem; }
-  .col .mark { color: var(--green); font-family: var(--sans); font-weight: 700; }
-
-  .flow {
-    font-family: var(--mono); font-size: .82rem; color: var(--muted);
-    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
-    padding: .9rem 1.1rem; overflow-x: auto; white-space: nowrap; margin-top: 1.6rem;
-  }
-  .flow b { color: var(--ink); font-weight: 600; }
-
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; }
-  .card {
-    background: var(--surface); border: 1px solid var(--rule); border-radius: 6px;
-    padding: 1.3rem 1.3rem 1.2rem; display: flex; flex-direction: column; gap: .5rem;
-  }
-  .card h3 { margin: 0; font-size: 1.1rem; }
-  .card p { margin: 0; color: var(--muted); font-size: .95rem; flex: 1; }
-  .card a { font-family: var(--sans); font-size: .93rem; font-weight: 600; text-decoration: none; }
-  .card a:hover { text-decoration: underline; }
-
-  .status {
-    background: var(--surface); border: 1px solid var(--rule); border-left: 4px solid var(--green);
-    border-radius: 6px; padding: 1.2rem 1.4rem; font-size: .98rem;
-  }
-  .status strong { font-family: var(--sans); }
-
-  footer {
-    border-top: 1px solid var(--rule); margin-top: 1rem;
-    padding: 2rem 0 2.6rem; font-family: var(--sans); font-size: .88rem; color: var(--muted);
-  }
-  footer .frow { display: flex; flex-wrap: wrap; gap: .4rem 1.6rem; margin-bottom: .8rem; }
-  footer a { color: var(--muted); }
-  footer a:hover { color: var(--accent); }
-
-  @media (max-width: 800px) {
-    .compile { grid-template-columns: 1fr; }
-    .arrow { padding: .3rem 0; }
-    .cols, .cards { grid-template-columns: 1fr; }
-    .hero { padding-top: 3rem; }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .hero > * { animation: rise .5s ease-out both; }
-    .hero > *:nth-child(2) { animation-delay: .06s; }
-    .hero > *:nth-child(3) { animation-delay: .12s; }
-    .hero > *:nth-child(4) { animation-delay: .18s; }
-    .hero > *:nth-child(5) { animation-delay: .26s; }
-    @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-  }
-</style>
+    section:not(.hero) { padding: 100px 0; }
+    .section-kicker {
+      margin: 0 0 16px;
+      color: #71819a;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 0;
+      max-width: 760px;
+      font-size: clamp(36px, 5vw, 62px);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+      font-weight: 400;
+    }
+    .who-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      margin-top: 56px;
+    }
+    .audience {
+      border-top: 1px solid #dfe1dc;
+      padding-top: 24px;
+    }
+    .audience h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      letter-spacing: .12em;
+    }
+    .audience p { margin: 0; color: #61697a; max-width: 460px; }
+    .dignity { background: #edf0eb; }
+    .dignity-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: start;
+    }
+    .dignity-copy p { color: #606879; max-width: 520px; }
+    .safety {
+      border: 1px solid #d7ddd4;
+      border-radius: 8px;
+      padding: 28px;
+      background: rgba(255,255,255,.55);
+    }
+    .safety strong { display: block; margin-bottom: 8px; }
+    .engines { background: #151d39; color: #edf0f7; }
+    .engines h2 { max-width: 820px; }
+    .engine-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 48px;
+    }
+    .engine-card {
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+      background: rgba(255,255,255,.018);
+    }
+    .engine-card h3 { margin: 0 0 12px; font-size: 22px; }
+    .engine-card p { color: #adb5c9; flex: 1; font-size: 16px; }
+    .engine-card button {
+      height: 48px;
+      border: 1px solid #71808f;
+      border-radius: 4px;
+      background: transparent;
+      color: #edf0f7;
+      cursor: pointer;
+    }
+    .engine-card button:hover { background: rgba(144,174,185,.12); }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin: 28px 0;
+    }
+    .step {
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: #aeb6c9;
+      font-size: 13px;
+    }
+    .step b { display: block; color: #edf0f7; font-size: 16px; }
+    .cta { background: #e7ebe5; text-align: center; }
+    .cta h2 { margin: 0 auto 28px; }
+    .cta button {
+      height: 54px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: 5px;
+      background: #151d39;
+      color: white;
+      cursor: pointer;
+    }
+    footer { background: #151d39; color: #bdc5d6; padding: 72px 0 36px; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+    }
+    .footer-brand strong { display: block; color: white; font-size: 20px; margin-bottom: 12px; }
+    .footer-brand p { max-width: 330px; color: #9fa8bd; font-size: 15px; }
+    footer h3 { margin: 0 0 14px; color: #e8ebf4; font-size: 13px; letter-spacing: .14em; }
+    footer button {
+      display: block;
+      margin: 8px 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: #aeb6c9;
+      cursor: pointer;
+      text-align: left;
+    }
+    footer button:hover { color: white; }
+    @media (max-width: 900px) {
+      .wrap { width: min(100% - 40px, 680px); }
+      header { height: 72px; }
+      .hero-grid {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        align-content: start;
+        gap: 52px;
+        padding: 48px 0 28px;
+      }
+      h1 { font-size: clamp(38px, 10vw, 58px); }
+      .portal-actions { width: 100%; justify-self: start; }
+      .portal-actions a { height: 76px; }
+      .principles { grid-template-columns: 1fr; gap: 18px; margin-top: 24px; }
+      .nav-panel { inset: 72px 20px auto auto; }
+      section:not(.hero) { padding: 72px 0; }
+      .who-grid, .dignity-grid { grid-template-columns: 1fr; gap: 28px; }
+      .engine-grid { grid-template-columns: 1fr; }
+      .engine-card { min-height: 290px; }
+      .steps { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      body { font-size: 16px; }
+      .wrap { width: calc(100% - 32px); }
+      .hero-grid { padding-top: 38px; }
+      h1 { margin-bottom: 20px; }
+      .principles { padding-bottom: 34px; }
+      .steps { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-<div class="weft" role="presentation"></div>
-<div class="wrap">
-
-  <header class="top">
-    <a class="wordmark" href="#"><b>T</b>e<b>xt</b>ure</a>
-    <nav class="top-nav" aria-label="Site">
-      <a href="#books">The books</a>
-      <a href="#how">How it works</a>
-      <a href="#join">Get involved</a>
-      <a href="https://github.com/geonot/texture">GitHub</a>
-    </nav>
-  </header>
-
-  <section class="hero">
-    <p class="eyebrow">Open access &middot; A nonprofit in formation</p>
-    <h1>Open textbooks, written by the world's best educators, free for every student.</h1>
-    <p class="lede">Texture builds open-source, openly licensed textbooks — K-12 core
-    curriculum first, then higher education. Digital editions are free forever.
-    Print costs what printing costs.</p>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/geonot/texture/blob/main/MISSION.md">Read the mission</a>
-      <a class="btn btn-quiet" href="#join">Write with us</a>
-    </div>
-
-    <div class="compile" id="books">
-      <figure class="pane pane-src" style="margin:0">
-        <figcaption class="pane-title">chapter.tx &mdash; plain-text source</figcaption>
-<pre><code><span class="tok-d">::: definition</span> <span class="tok-a">{#def-linear-equation}</span>
-A **linear equation** in one variable is an
-equation in which each term is either a
-constant or a constant times the variable.
-<span class="tok-m">$5x - 2 = 13$</span> is linear; <span class="tok-m">$x^2 = 9$</span> is not.
-<span class="tok-d">:::</span>
-<span class="tok-c">// versioned in git &middot; reviewed like code</span></code></pre>
-      </figure>
-
-      <div class="arrow" aria-hidden="true">
-        <span class="cmd">$ txt build</span>
-        &rarr;
-      </div>
-
-      <figure class="pane pane-book" style="margin:0">
-        <div class="bookdef">
-          <span class="label">Definition &middot; 1.3</span>
-          <p>A <strong>linear equation</strong> in one variable is an equation in
-          which each term is either a constant or a constant times the variable.
-          5<i>x</i>&nbsp;&minus;&nbsp;2&nbsp;=&nbsp;13 is linear; <i>x</i>&sup2;&nbsp;=&nbsp;9 is not.</p>
+  <main>
+    <section class="hero" id="top">
+      <div class="wrap">
+        <header>
+          <a class="brand" href="#top" aria-label="ΞchoBraid home">ΞchoBraid</a>
+          <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false"><span></span></button>
+        </header>
+        <nav class="nav-panel" aria-label="Main navigation">
+          <a href="#who">Who it's for</a>
+          <a href="#dignity">Our approach</a>
+          <a href="#engines">Engines</a>
+          <a href="#footer">About</a>
+        </nav>
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1>Learning that <em>honors</em><br>your signal.</h1>
+            <p class="lede">ΞchoBraid is an unpressured learning space. No accounts, no noise—just rhythm and growth.</p>
+          </div>
+          <div class="portal-actions" aria-label="Choose a portal">
+            <a href="#who">Student Portal</a>
+            <a href="#dignity">Teachers Lounge</a>
+            <a href="#engines">View Curriculum</a>
+          </div>
         </div>
-        <p class="book-cap">Algebra I &middot; Chapter 1 &middot; web, PDF, EPUB, and print — from one source</p>
-      </figure>
-    </div>
-    <p class="compile-cap">Books as source code: every Texture book is a git repository,
-    every change is reviewed by credentialed educators, and every format is built
-    from the same file — accessibility checked at build time.</p>
-  </section>
+        <div class="principles" aria-label="Core principles">
+          <div class="principle">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5c0 4.8-2.9 8.2-7 10-4.1-1.8-7-5.2-7-10V6l7-3z" stroke-width="1.5"/><path d="M9 12l2 2 4-4" stroke-width="1.5"/></svg>
+            SOVEREIGNTY
+          </div>
+          <div class="principle">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4" stroke-width="1.5"/></svg>
+            LOW-STIMULUS
+          </div>
+          <div class="principle">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2" stroke-width="1.5"/><path d="M8 10V7a4 4 0 018 0v3" stroke-width="1.5"/></svg>
+            PRIVATE
+          </div>
+        </div>
+      </div>
+    </section>
 
-  <section class="band">
-    <h2>Free is the feature. Rigor is the guarantee.</h2>
-    <div class="cols">
-      <div class="col">
-        <h3><span class="mark">&#10003;</span> Open, forever</h3>
-        <p>Every book is CC BY 4.0 — read, adapt, translate, and redistribute
-        without asking. Even if Texture disappeared tomorrow, the books stay free.</p>
+    <section id="who">
+      <div class="wrap">
+        <p class="section-kicker">Who it's for</p>
+        <h2>Designed for different rhythms.</h2>
+        <div class="who-grid">
+          <article class="audience">
+            <h3>LEARNERS &amp; FAMILIES</h3>
+            <p>Predictable routines, offline-first tools, and the choice to opt out at every step.</p>
+          </article>
+          <article class="audience">
+            <h3>EDUCATORS</h3>
+            <p>Short cycles and evidence-first adjustments for classroom success.</p>
+          </article>
+        </div>
       </div>
-      <div class="col">
-        <h3><span class="mark">&#10003;</span> Reviewed like it matters</h3>
-        <p>Anyone can propose a change; nothing ships without subject-matter
-        review, pedagogy review, and copy editing. Editors sign every edition,
-        and the full review history is public.</p>
-      </div>
-      <div class="col">
-        <h3><span class="mark">&#10003;</span> Living books</h3>
-        <p>A teacher reports an error today; it's fixed in the next build — days,
-        not editions. Print owners can see exactly what changed since their printing.</p>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" id="how">
-    <h2>How a Texture book gets made</h2>
-    <p style="max-width:60ch; color:var(--muted); margin:0">
-      <b style="font-family:var(--sans)">txt</b> is our open-source typesetting
-      tool: git-based version control for books, structured editorial review, and
-      automated professional typesetting. Educators work in a browser; the
-      toolchain guarantees that what was reviewed is what gets printed.</p>
-    <div class="flow" role="img" aria-label="Pipeline: propose, then automated checks, then subject-matter, pedagogy, and copy review, then merge, then build to web, PDF, EPUB, and print">
-      <b>propose</b> &rarr; txt check <span style="color:var(--green)">&#10003;</span>
-      &rarr; <b>review</b> (subject &middot; pedagogy &middot; copy)
-      &rarr; <b>merge</b> &rarr; <b>build</b> &rarr; web &middot; pdf &middot; epub &middot; print
-    </div>
-  </section>
-
-  <section class="band" id="join">
-    <h2>Get involved</h2>
-    <div class="cards">
-      <div class="card">
-        <h3>Educators &amp; experts</h3>
-        <p>Author, review, or translate with peers across the country. If you can
-        comment on a doc, you can contribute — no git required.</p>
-        <a href="https://github.com/geonot/texture/blob/main/docs/community/collaborators.md">Collaborator guide &rarr;</a>
+    <section class="dignity" id="dignity">
+      <div class="wrap dignity-grid">
+        <div class="dignity-copy">
+          <p class="section-kicker">Our approach</p>
+          <h2>Designed for cognitive dignity.</h2>
+        </div>
+        <div class="safety">
+          <strong>Consent is asked at every turn.</strong>
+          <p>Silence is allowed. Memory is yours to control—you can pause, go quiet, or erase any session data instantly.</p>
+          <p>Our system detects resonance drift and automatically triggers supportive pauses if it senses distress. Safety is the first priority.</p>
+        </div>
       </div>
-      <div class="card">
-        <h3>Schools &amp; districts</h3>
-        <p>Standards-aligned core curriculum at zero digital cost, with alignment
-        you can verify line by line. Pilot classrooms shape the books.</p>
-        <a href="https://github.com/geonot/texture/blob/main/docs/outreach/faq.md">District FAQ &rarr;</a>
-      </div>
-      <div class="card">
-        <h3>Funders</h3>
-        <p>Founding grants buy an 18-month runway: the txt toolchain and the first
-        complete pilot book, Algebra I, through full review and print.</p>
-        <a href="https://github.com/geonot/texture/blob/main/docs/outreach/one-pager.md">One-pager &rarr;</a>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="band" style="padding-top:0">
-    <div class="status">
-      <strong>Where we are:</strong> pre-incorporation. The founding documents,
-      the txt specification, and a demonstration chapter are public today; Algebra I
-      is the first pilot title. Everything happens in the open —
-      <a href="https://github.com/geonot/texture">follow along on GitHub</a>.
-    </div>
-  </section>
+    <section class="engines" id="engines">
+      <div class="wrap">
+        <p class="section-kicker" style="color:#98a4bc">High-assurance verification &amp; certification</p>
+        <h2>Formal Logic Engines.</h2>
+        <p style="max-width:680px;color:#adb5c9">Mathematical proof assistants, symbolic state simulators, and cryptographic registry checks for mission-critical systems and research manuscripts.</p>
+        <div class="engine-grid">
+          <article class="engine-card">
+            <h3>Create Engine</h3>
+            <p>Formulate problem models, synthesize machine-checked Lean 4 obligations, stress-test boundary edges, and generate exportable cryptographic certificates.</p>
+            <div class="steps">
+              <div class="step"><b>01</b>Model &amp; Thesis</div>
+              <div class="step"><b>02</b>Lean 4 Invariants</div>
+              <div class="step"><b>03</b>Perturbation Tests</div>
+              <div class="step"><b>04</b>OSCAL Seal</div>
+            </div>
+            <button type="button" data-action="Create Engine">Open Create Engine</button>
+          </article>
+          <article class="engine-card">
+            <h3>Analyze Engine</h3>
+            <p>Decompose LaTeX papers or algorithmic specifications into state machines and step through execution traces.</p>
+            <div class="steps">
+              <div class="step"><b>01</b>State Stepper</div>
+              <div class="step"><b>02</b>Invariant Dials</div>
+              <div class="step"><b>03</b>Trace Log</div>
+              <div class="step"><b>04</b>Deterministic Evaluation</div>
+            </div>
+            <button type="button" data-action="Analyze Engine">Launch Simulator</button>
+          </article>
+          <article class="engine-card">
+            <h3>Verify Engine</h3>
+            <p>Instant canonical registry lookup for papers and specs, with uncompromising binary verdicts and SHA-256 receipts.</p>
+            <div class="steps">
+              <div class="step"><b>01</b>Registry Lookup</div>
+              <div class="step"><b>02</b>SHA-256 Receipt</div>
+              <div class="step"><b>03</b>Stark Verdict</div>
+              <div class="step"><b>04</b>Binary Check</div>
+            </div>
+            <button type="button" data-action="Verify Engine">Verify Document</button>
+          </article>
+        </div>
+      </div>
+    </section>
 
-  <footer>
-    <div class="frow">
-      <a href="https://github.com/geonot/texture/blob/main/MISSION.md">Mission</a>
-      <a href="https://github.com/geonot/texture/blob/main/docs/community/governance.md">Editorial governance</a>
-      <a href="https://github.com/geonot/texture/blob/main/docs/licensing.md">Licensing</a>
-      <a href="https://github.com/geonot/texture/blob/main/CODE_OF_CONDUCT.md">Code of conduct</a>
-      <a href="mailto:digiphilo@gmail.com">Contact</a>
+    <section class="cta">
+      <div class="wrap">
+        <p class="section-kicker">Ready?</p>
+        <h2>Begin with a quieter kind of learning.</h2>
+        <button type="button" data-action="Student Portal">Get Started</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="footer">
+    <div class="wrap footer-grid">
+      <div class="footer-brand">
+        <strong>ΞchoBraid</strong>
+        <p>Empowering neurodivergent learners through trauma-aware software.</p>
+      </div>
+      <div>
+        <h3>PLATFORM</h3>
+        <button>About Us</button><button>Mission</button><button>Philosophy</button>
+      </div>
+      <div>
+        <h3>RESOURCES</h3>
+        <button>FAQ</button><button>Teaching</button><button>Using The App</button>
+      </div>
+      <div>
+        <h3>LEGAL</h3>
+        <button>Privacy Policy</button><button>Terms &amp; Conditions</button><button>Disclaimer</button>
+      </div>
     </div>
-    Texture is a U.S. nonprofit in formation. Book content is CC BY 4.0;
-    "Texture" and the txt wordmark are trademarks — the books are yours,
-    the promise is ours.
   </footer>
 
-</div>
+  <script>
+    const menu = document.querySelector('.menu');
+    const panel = document.querySelector('.nav-panel');
+    menu.addEventListener('click', () => {
+      const open = menu.classList.toggle('open');
+      panel.classList.toggle('open', open);
+      menu.setAttribute('aria-expanded', String(open));
+      menu.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+    });
+    panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      menu.classList.remove('open');
+      panel.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+    }));
+    document.querySelectorAll('[data-action]').forEach(button => {
+      button.addEventListener('click', () => {
+        const name = button.dataset.action;
+        alert(name + ' is ready to connect.');
+      });
+    });
+  </script>
 </body>
 </html>
